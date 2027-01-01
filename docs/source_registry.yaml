@@ -1,0 +1,59 @@
+# Source Registry — Vietnam Job Market Intelligence Platform (FR-01, W1-02)
+# Only sources with status: approved and enabled: true may be ingested by the pipeline.
+
+version: "1.0"
+updated_at: "2027-01-01"
+owner: "Phung Tuan Anh"
+
+sources:
+  - id: "tinix_vn_jd_it"
+    name: "Tinix Vietnamese Job Descriptions (IT Subset)"
+    type: "dataset_file"
+    origin: "https://huggingface.co/datasets/tinixai/vietnamese-job-descriptions"
+    local_path: "vietnamese-job-descriptions/data.parquet"
+    status: "approved"
+    decision: "GO"
+    enabled: true
+    license:
+      spdx_id: "CC-BY-NC-4.0"
+      commercial_use: false
+      attribution_required: true
+      citation: "Le et al. (2026), CareerPathKG: Knowledge Graph Integrated Framework for Career Intelligence, EACL 2026 Industry Track (doi:10.18653/v1/2026.eacl-industry.60)"
+    access_policy:
+      ingestion_mode: "local_parquet_snapshot"
+      scraping_required: false
+      store_full_text: true
+      display_full_text: true
+      pii_expected: false
+    schedule:
+      mode: "manual_snapshot" # Static published dataset (2022-2026); partition by year
+      partition_key: "year"
+    scope_filter:
+      domain: "IT (Software, Data, AI/ML, QA, DevOps/Infra, BA/PM, IT Support)"
+      strategy: "job_industry IT regex (excluding pure Sales IT / Graphic Design without tech title) OR technical IT job_title regex"
+      eda_total_rows: 606878
+      eda_it_rows: 12016
+      eda_it_unique_exact_jd: 11302
+      years_covered: [2022, 2023, 2024, 2025, 2026]
+    known_limitations:
+      - "Time granularity is year-level only (no posted_at date); trend analytics group by year."
+      - "No external source_url; citations reference canonical job_id, internal /jobs/{id} view, dataset name, and year."
+      - "Non-commercial license (CC BY-NC 4.0): suitable for academic/portfolio MVP, not commercial redistribution."
+
+  - id: "vn_it_job_posts_csv"
+    name: "Vietnam IT Job Posts (Legacy Multi-Platform CSV)"
+    type: "dataset_file"
+    origin: "Multi-platform crawl (vietnamworks, topcv, careerviet, itviec, ybox)"
+    local_path: "vietnam-it-job-posts/vietnam_it_job_posts.csv"
+    status: "rejected"
+    decision: "NO-GO"
+    enabled: false
+    license:
+      spdx_id: "UNKNOWN"
+      commercial_use: false
+      attribution_required: true
+    rejection_reasons:
+      - "Missing 100% job_description and 99.16% requirements (only 57/6,779 rows have requirements) — cannot support FR-05, FR-08, FR-09, FR-11, FR-12."
+      - "Unverified scraping/redistribution license across 5 recruitment platforms — fails FR-01."
+      - "Anomalous posted_at distribution across 2018-2025 (~214-230 rows/year)."
+    allowed_secondary_use: "Optional read-only reference for skill alias brainstorming (W3-01); never ingested into Bronze/Silver/Gold."
