@@ -1,0 +1,49 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/build/
+
+# Data pipelines, indexes & temporary CV uploads (never commit PII/CV or large caches)
+data/bronze/
+data/silver/
+data/gold/
+data/qdrant/
+*.parquet
+uploads/
+tmp/
+
+# Logs
+*.log
+logs/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+~$*.docx
